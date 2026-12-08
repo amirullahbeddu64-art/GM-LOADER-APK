@@ -8,9 +8,11 @@ import android.widget.*;
 import java.io.*;
 import java.net.*;
 
-public class MainActivity extends Activity { // GANTI APPCOMPAT JADI ACTIVITY
+public class MainActivity extends Activity {
     EditText etKey; Button btnLogin; TextView tvStatus;
-    String SERVER_URL = "https://czkeb-114-10-132-120.run.pinggy-free.link/api/v1/auth?key=";
+    
+    // GANTI PAKE LINK PINGGY LU YANG BARU
+    String SERVER_URL = "https://hxdob-114-10-132-113.run.pinggy-free.link/api/v1/auth?key=";
     
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,7 +46,7 @@ public class MainActivity extends Activity { // GANTI APPCOMPAT JADI ACTIVITY
         tvStatus.setTextColor(0xFFFFFFFF);
         layout.addView(tvStatus);
 
-        setContentView(layout); // Set layout dari Java
+        setContentView(layout);
 
         btnLogin.setOnClickListener(v -> {
             String key = etKey.getText().toString();
@@ -77,21 +79,25 @@ public class MainActivity extends Activity { // GANTI APPCOMPAT JADI ACTIVITY
     private void injectRoot() {
         new Thread(() -> {
             try {
-                InputStream is = getAssets().open("libhwext.so");
-                File outFile = new File("/data/local/tmp/libhwext.so");
+                // Copy .so dari assets ke /data/local/tmp
+                InputStream is = getAssets().open("libgm_v2.so");
+                File outFile = new File("/data/local/tmp/libgm_v2.so");
                 FileOutputStream fos = new FileOutputStream(outFile);
                 byte[] buffer = new byte[1024]; int len;
                 while ((len = is.read(buffer)) > 0) fos.write(buffer, 0, len);
                 fos.close(); is.close();
 
+                // Jalanin perintah root
                 Process p = Runtime.getRuntime().exec("su");
                 DataOutputStream os = new DataOutputStream(p.getOutputStream());
-                os.writeBytes("chmod 644 /data/local/tmp/libhwext.so\n");
-                os.writeBytes("chcon u:object_r:system_file:s0 /data/local/tmp/libhwext.so\n");
+                os.writeBytes("chmod 644 /data/local/tmp/libgm_v2.so\n");
+                os.writeBytes("chcon u:object_r:system_file:s0 /data/local/tmp/libgm_v2.so\n");
                 os.writeBytes("setenforce 0\n");
-                os.writeBytes("setprop wrap.com.dts.freefireth \"LD_PRELOAD=/data/local/tmp/libhwext.so\"\n");
+                // GANTI PACKAGE NAME KE FF GLOBAL
+                os.writeBytes("setprop wrap.com.dts.freefireth \"LD_PRELOAD=/data/local/tmp/libgm_v2.so\"\n");
                 os.writeBytes("exit\n"); os.flush();
 
+                // Buka FF GLOBAL
                 new Handler(Looper.getMainLooper()).post(() -> {
                     android.content.Intent i = getPackageManager().getLaunchIntentForPackage("com.dts.freefireth");
                     if (i != null) startActivity(i);
@@ -99,4 +105,4 @@ public class MainActivity extends Activity { // GANTI APPCOMPAT JADI ACTIVITY
             } catch (Exception e) { e.printStackTrace(); }
         }).start();
     }
-}
+                                                         }
