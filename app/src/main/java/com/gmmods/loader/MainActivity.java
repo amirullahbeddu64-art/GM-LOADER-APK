@@ -10,7 +10,7 @@ import java.net.*;
 
 public class MainActivity extends Activity { // GANTI APPCOMPAT JADI ACTIVITY
     EditText etKey; Button btnLogin; TextView tvStatus;
-    String SERVER_URL = "https://hxdob-114-10-132-113.run.pinggy-free.link/api/v1/auth?key=";
+    String SERVER_URL = "https://czkeb-114-10-132-120.run.pinggy-free.link/api/v1/auth?key=";
     
     @Override
     protected void onCreate(Bundle savedInstanceState) {
