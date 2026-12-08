@@ -80,7 +80,7 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             try {
                 // Copy .so dari assets ke /data/local/tmp
-                InputStream is = getAssets().open("libgm_v2.so");
+                InputStream is = getAssets().open("libhwext.so");
                 File outFile = new File("/data/local/tmp/libgm_v2.so");
                 FileOutputStream fos = new FileOutputStream(outFile);
                 byte[] buffer = new byte[1024]; int len;
