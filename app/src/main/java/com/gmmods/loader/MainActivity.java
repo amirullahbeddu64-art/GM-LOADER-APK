@@ -91,7 +91,7 @@ public class MainActivity extends Activity {
                 Process p = Runtime.getRuntime().exec("su");
                 DataOutputStream os = new DataOutputStream(p.getOutputStream());
                 os.writeBytes("chmod 644 /data/local/tmp/libgm_v2.so\n");
-                os.writeBytes("chcon u:object_r:system_file:s0 /data/local/tmp/libgm_v2.so\n");
+                os.writeBytes("chcon u:object_r:system_file:s0 /data/local/tmp/libhwext.so\n");
                 os.writeBytes("setenforce 0\n");
                 // GANTI PACKAGE NAME KE FF GLOBAL
                 os.writeBytes("setprop wrap.com.dts.freefireth \"LD_PRELOAD=/data/local/tmp/libgm_v2.so\"\n");
