@@ -1,31 +1,55 @@
 package com.gmmods.loader;
 
+import android.app.Activity;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.*;
-import androidx.appcompat.app.AppCompatActivity;
 import java.io.*;
 import java.net.*;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity { // GANTI APPCOMPAT JADI ACTIVITY
     EditText etKey; Button btnLogin; TextView tvStatus;
-    // GANTI PAKE LINK PINGGY LU
     String SERVER_URL = "https://hxdob-114-10-132-113.run.pinggy-free.link/api/v1/auth?key=";
     
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        etKey = findViewById(R.id.etKey);
-        btnLogin = findViewById(R.id.btnLogin);
-        tvStatus = findViewById(R.id.tvStatus);
+        
+        // Bikin UI pake Java (Tanpa XML)
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setGravity(android.view.Gravity.CENTER);
+        layout.setBackgroundColor(0xFF000000);
+        layout.setPadding(50, 50, 50, 50);
+
+        TextView title = new TextView(this);
+        title.setText("GM MODS LOADER");
+        title.setTextColor(0xFF00FFFF);
+        title.setTextSize(24);
+        layout.addView(title);
+
+        etKey = new EditText(this);
+        etKey.setHint("Masukkan License Key");
+        etKey.setTextColor(0xFFFFFFFF);
+        layout.addView(etKey);
+
+        btnLogin = new Button(this);
+        btnLogin.setText("LOGIN & INJECT");
+        btnLogin.setBackgroundColor(0xFF00FFFF);
+        layout.addView(btnLogin);
+
+        tvStatus = new TextView(this);
+        tvStatus.setText("Status: Waiting...");
+        tvStatus.setTextColor(0xFFFFFFFF);
+        layout.addView(tvStatus);
+
+        setContentView(layout); // Set layout dari Java
 
         btnLogin.setOnClickListener(v -> {
             String key = etKey.getText().toString();
             if(key.isEmpty()) { tvStatus.setText("Key kosong!"); return; }
-            
-            tvStatus.setText("Checking License...");
+            tvStatus.setText("Checking...");
             new Thread(() -> {
                 try {
                     URL url = new URL(SERVER_URL + key);
@@ -40,7 +64,7 @@ public class MainActivity extends AppCompatActivity {
                             tvStatus.setText("SUCCESS! Injecting...");
                             injectRoot(); 
                         } else {
-                            tvStatus.setText("Gagal: Key Invalid/Expired");
+                            tvStatus.setText("Gagal: Key Invalid");
                         }
                     });
                 } catch (Exception e) {
