@@ -12,7 +12,7 @@ public class MainActivity extends Activity {
     EditText etKey; Button btnLogin; TextView tvStatus;
     
     // GANTI PAKE LINK PINGGY LU YANG BARU
-    String SERVER_URL = "https://hxdob-114-10-132-113.run.pinggy-free.link/api/v1/auth?key=";
+    String SERVER_URL = "https://iqsgc-114-10-132-120.run.pinggy-free.link/api/v1/auth?key=";
     
     @Override
     protected void onCreate(Bundle savedInstanceState) {
